@@ -1,0 +1,91 @@
+/* ===========================
+   BOOK DETAILS PAGE
+   =========================== */
+
+.book-details-page {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.details-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.book-details-image {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.book-details-info {
+    padding: 1rem 0;
+}
+
+.details-rating {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+    font-size: 1.2rem;
+}
+
+.details-price {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    font-weight: bold;
+    margin: 1.5rem 0;
+}
+
+.details-description {
+    color: #7f8c8d;
+    line-height: 1.8;
+    margin: 1.5rem 0;
+}
+
+.book-details-actions {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.book-details-actions button {
+    flex: 1;
+    padding: 1rem;
+}
+
+.reviews-section {
+    margin-top: 3rem;
+}
+
+.review-item {
+    border-top: 1px solid var(--border-color);
+    padding: 1.5rem 0;
+}
+
+.review-item:first-child {
+    border-top: none;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.review-author {
+    font-weight: 600;
+}
+
+.review-date {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.review-text {
+    color: #555;
+    line-height: 1.6;
+}

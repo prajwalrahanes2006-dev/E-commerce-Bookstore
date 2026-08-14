@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BookStore</title>
+    <link rel="stylesheet" href="assets/stylesheets/global.css">
+    <link rel="stylesheet" href="assets/stylesheets/typography.css">
+    <link rel="stylesheet" href="assets/stylesheets/admin.css">
+    <link rel="stylesheet" href="assets/stylesheets/modals.css">
+    <link rel="stylesheet" href="assets/stylesheets/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Login Modal (Show if not logged in) -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content admin-login">
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label for="adminEmail">Admin Email</label>
+                    <input type="email" id="adminEmail" value="admin@bookstore.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" value="admin123" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="adminNav" style="display: none;">
+        <div class="nav-container">
+            <div class="logo-section">
+                <h1 class="logo"><i class="fas fa-book"></i> BookStore Admin</h1>
+            </div>
+            <div class="nav-links">
+                <button class="nav-link theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="nav-link logout-btn" onclick="handleAdminLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard -->
+    <section class="admin-page" id="adminDashboard" style="display: none;">
+        <div class="admin-container">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar">
+                <div class="sidebar-menu">
+                    <button class="menu-item active" onclick="switchTab('books', this)">
+                        <i class="fas fa-book"></i> Manage Books
+                    </button>
+                        <button class="menu-item" onclick="switchTab('orders', this)">
+                        <i class="fas fa-shopping-cart"></i> Orders
+                    </button>
+                        <button class="menu-item" onclick="switchTab('users', this)">
+                        <i class="fas fa-users"></i> Users
+                    </button>
+                        <button class="menu-item" onclick="switchTab('reports', this)">
+                        <i class="fas fa-chart-bar"></i> Reports
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="admin-main">
+                <!-- Books Management Tab -->
+                <div class="admin-tab" id="booksTab">
+                    <div class="tab-header">
+                        <h2>Manage Books</h2>
+                        <button class="btn btn-primary" onclick="openAddBookModal()">
+                            <i class="fas fa-plus"></i> Add New Book
+                        </button>
+                    </div>
+
+                    <div class="search-filter-admin">
+                        <input type="text" id="bookSearchAdmin" placeholder="Search books..." onkeyup="searchBooksAdmin()">
+                        <select id="categoryFilterAdmin" onchange="filterBooksAdmin()">
+                            <option value="">All Categories</option>
+                            <option value="fiction">Fiction</option>
+                            <option value="non-fiction">Non-Fiction</option>
+                            <option value="academic">Academic</option>
+                            <option value="children">Children</option>
+                            <option value="competitive">Competitive Exams</option>
+                        </select>
+                    </div>
+
+                    <div class="books-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Rating</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="booksTableBody">
+                                <!-- Books will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div class="admin-tab active" id="ordersTab">
+                    <h2>Orders Management</h2>
+                    <div class="orders-container">
+                        <div class="search-filter-admin">
+                            <input type="text" id="orderSearchAdmin" placeholder="Search orders by ID, customer..." onkeyup="searchOrdersAdmin()">
+                            <select id="statusFilterAdmin" onchange="filterOrdersAdmin()">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="processing">Processing</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="orders-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Payment Method</th>
+                                        <th>Payment Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ordersTableBody">
+                                    <tr>
+                                        <td colspan="9">Loading orders...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Tab -->
+                <div class="admin-tab" id="usersTab" style="display: none;">
+                    <h2>Users Management</h2>
+                    <div class="users-container">
+                        <p>Users list coming soon...</p>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div class="admin-tab" id="reportsTab" style="display: none;">
+                    <h2>Reports & Analytics</h2>
+                    <div class="reports-container">
+                        <p>Analytics and reports coming soon...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add/Edit Book Modal -->
+    <div class="modal" id="bookModal" style="display: none;">
+        <div class="modal-content book-modal">
+            <span class="close" onclick="closeBookModal()"><i class="fas fa-times"></i></span>
+            <h2 id="bookModalTitle">Add New Book</h2>
+            <form id="bookForm" onsubmit="saveBook(event)">
+                <input type="hidden" id="bookId">
+                
+                <div class="form-group">
+                    <label for="bookTitle">Book Title</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookAuthor">Author</label>
+                        <input type="text" id="bookAuthor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookPublisher">Publisher</label>
+                        <input type="text" id="bookPublisher" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookCategory">Category</label>
+                        <select id="bookCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="fiction">Fiction</option>
+                            <option value="non-fiction">Non-Fiction</option>
+                            <option value="academic">Academic</option>
+                            <option value="children">Children</option>
+                            <option value="competitive">Competitive Exams</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookPrice">Price (₹)</label>
+                        <input type="number" id="bookPrice" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookStock">Stock Quantity</label>
+                        <input type="number" id="bookStock" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookRating">Rating</label>
+                        <input type="number" id="bookRating" min="0" max="5" step="0.1">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookDescription">Description</label>
+                    <textarea id="bookDescription" rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookImage">Book Image URL</label>
+                    <input type="text" id="bookImage" placeholder="https://example.com/image.jpg" required>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="bookBestseller"> Mark as Bestseller
+                    </label>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Save Book</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeBookModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize admin page
+        document.addEventListener('DOMContentLoaded', initAdminPage);
+    </script>
+</body>
+</html>

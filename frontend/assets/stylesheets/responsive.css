@@ -1,0 +1,236 @@
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+
+@media (max-width: 1024px) {
+    .books-container {
+        grid-template-columns: 1fr;
+    }
+
+    .filters-sidebar {
+        position: static;
+    }
+
+    .checkout-content,
+    .cart-content {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary,
+    .order-summary {
+        position: static;
+    }
+
+    .details-container {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-container {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .admin-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 1rem;
+    }
+
+    .menu-item {
+        border-left: none;
+        border-bottom: 4px solid transparent;
+        padding: 0.8rem 1rem;
+    }
+
+    .menu-item:hover,
+    .menu-item.active {
+        border-bottom-color: #fff;
+        border-left: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+
+    .search-section {
+        order: 3;
+        flex-basis: 100%;
+        min-width: 100%;
+    }
+
+    .nav-links {
+        order: 2;
+        justify-content: flex-start;
+        flex-basis: 100%;
+    }
+
+    .mobile-toggle {
+        display: flex;
+        order: 1;
+    }
+
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.2rem; }
+
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-options {
+        grid-template-columns: 1fr;
+    }
+
+    .details-container {
+        gap: 1.5rem;
+    }
+
+    .book-details-actions {
+        flex-direction: column;
+    }
+
+    .form-section {
+        padding: 1rem;
+    }
+
+    .modal-content {
+        width: 95%;
+        max-width: none;
+    }
+
+    .admin-table {
+        font-size: 0.9rem;
+    }
+
+    .admin-table td,
+    .admin-table th {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .search-filter-admin {
+        flex-direction: column;
+    }
+
+    .search-filter-admin input,
+    .search-filter-admin select {
+        min-width: auto;
+    }
+
+    .tab-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tab-header button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 0.95rem;
+    }
+
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+
+    .hero {
+        padding: 60px 1rem;
+        min-height: 300px;
+    }
+
+    .hero-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 1rem;
+    }
+
+    .book-image {
+        height: 180px;
+    }
+
+    .cart-table {
+        font-size: 0.9rem;
+    }
+
+    .cart-table th,
+    .cart-table td {
+        padding: 0.5rem;
+    }
+
+    .quantity-control {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .quantity-control button,
+    .quantity-control input {
+        width: 100%;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form input,
+    .newsletter-form button {
+        width: 100%;
+    }
+
+    .auth-container {
+        padding: 1.5rem;
+    }
+
+    .form-message {
+        font-size: 0.9rem;
+    }
+
+    .offer-card,
+    .category-card {
+        padding: 1.5rem;
+    }
+
+    .social-buttons {
+        flex-direction: column;
+    }
+
+    .social-btn {
+        max-width: 100%;
+    }
+}

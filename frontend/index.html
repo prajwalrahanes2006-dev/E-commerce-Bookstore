@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookStore - Your Online Book Hub</title>
+    <link rel="stylesheet" href="assets/stylesheets/global.css">
+    <link rel="stylesheet" href="assets/stylesheets/typography.css">
+    <link rel="stylesheet" href="assets/stylesheets/navigation.css">
+    <link rel="stylesheet" href="assets/stylesheets/hero.css">
+    <link rel="stylesheet" href="assets/stylesheets/offers.css">
+    <link rel="stylesheet" href="assets/stylesheets/categories.css">
+    <link rel="stylesheet" href="assets/stylesheets/books-grid.css">
+    <link rel="stylesheet" href="assets/stylesheets/newsletter.css">
+    <link rel="stylesheet" href="assets/stylesheets/footer.css">
+    <link rel="stylesheet" href="assets/stylesheets/modals.css">
+    <link rel="stylesheet" href="assets/stylesheets/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="logo-section">
+                <h1 class="logo"><i class="fas fa-book"></i> BookStore</h1>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-section">
+                <input type="text" class="search-input" placeholder="Search books, authors..." id="navSearch">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="nav-links">
+                <!-- Categories Dropdown -->
+                <div class="dropdown">
+                    <button class="nav-link dropdown-btn">
+                        <i class="fas fa-list"></i> Categories
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="books.html?category=fiction">Fiction</a>
+                        <a href="books.html?category=non-fiction">Non-Fiction</a>
+                        <a href="books.html?category=academic">Academic</a>
+                        <a href="books.html?category=children">Children</a>
+                        <a href="books.html?category=competitive">Competitive Exams</a>
+                    </div>
+                </div>
+
+                <!-- Cart Icon -->
+                <a href="cart.html" class="nav-link cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+                <!-- Dark Mode Toggle -->
+                <button class="nav-link theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <!-- My Orders -->
+                <a href="orders.html" class="nav-link">
+                    <i class="fas fa-box"></i> My Orders
+                </a>
+
+                <!-- Login -->
+                <a href="login.html" class="nav-link login-btn">
+                    <i class="fas fa-user"></i> Login
+                </a>
+
+                <!-- Admin Panel -->
+                <a href="admin.html" class="nav-link admin-btn">
+                    <i class="fas fa-cog"></i> Admin
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner/Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Welcome to BookStore</h2>
+            <p>Discover Your Next Great Read</p>
+            <button class="btn btn-primary" onclick="window.location.href='books.html'">
+                Browse Books
+            </button>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="offers">
+        <div class="offer-card">
+            <i class="fas fa-tag"></i>
+            <h3>Special Offers</h3>
+            <p>Up to 50% off on selected books</p>
+        </div>
+        <div class="offer-card">
+            <i class="fas fa-shipping-fast"></i>
+            <h3>Free Shipping</h3>
+            <p>On orders above ₹500</p>
+        </div>
+        <div class="offer-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Secure Payment</h3>
+            <p>100% safe and secure transactions</p>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <h2>Shop by Category</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="window.location.href='books.html?category=fiction'">
+                <div class="category-icon">📚</div>
+                <h3>Fiction</h3>
+                <p>Adventure, Mystery, Romance</p>
+            </div>
+            <div class="category-card" onclick="window.location.href='books.html?category=non-fiction'">
+                <div class="category-icon">📖</div>
+                <h3>Non-Fiction</h3>
+                <p>Biography, History, Self-Help</p>
+            </div>
+            <div class="category-card" onclick="window.location.href='books.html?category=academic'">
+                <div class="category-icon">🎓</div>
+                <h3>Academic</h3>
+                <p>Textbooks, Reference</p>
+            </div>
+            <div class="category-card" onclick="window.location.href='books.html?category=children'">
+                <div class="category-icon">🧒</div>
+                <h3>Children</h3>
+                <p>Picture Books, Young Adult</p>
+            </div>
+            <div class="category-card" onclick="window.location.href='books.html?category=competitive'">
+                <div class="category-icon">🏆</div>
+                <h3>Competitive Exams</h3>
+                <p>JEE, NEET, UPSC</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Books Section -->
+    <section class="featured-books">
+        <h2>Featured Books</h2>
+        <div class="books-grid" id="featuredBooks">
+            <!-- Books will be loaded here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get exclusive deals and new book releases delivered to your inbox</p>
+            <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+            <p class="newsletter-message" id="newsletterMessage"></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>BookStore is your one-stop destination for all types of books with best prices and fast delivery.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="login.html">Account</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: info@bookstore.com</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BookStore. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

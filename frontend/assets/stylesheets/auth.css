@@ -1,0 +1,186 @@
+/* ===========================
+   LOGIN PAGE IMPROVED STYLING
+   =========================== */
+
+.auth-page {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: var(--bg-color);
+}
+
+.auth-container {
+    background: white;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 32px rgba(44,62,80,0.08);
+    width: 100%;
+    max-width: 420px;
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.auth-box {
+    width: 100%;
+    display: block;
+}
+
+.auth-box h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.auth-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.form-group input {
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+}
+
+.form-group input.error {
+    border-color: var(--accent-color);
+    background: #fff6f6;
+}
+
+.error-text {
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    min-height: 1.2rem;
+    margin-top: 0.2rem;
+}
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    margin: 0.5rem 0 1rem 0;
+}
+
+.remember-forgot a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.remember-forgot a:hover {
+    color: var(--accent-color);
+}
+
+.btn-login {
+    margin-top: 0.5rem;
+    padding: 0.75rem 0;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.form-message {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: #666;
+}
+
+.form-message a {
+    color: var(--secondary-color);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.form-message a:hover {
+    color: var(--accent-color);
+}
+
+.social-login {
+    text-align: center;
+    margin-top: 2.5rem;
+}
+
+.social-login p {
+    color: #888;
+    margin-bottom: 1rem;
+}
+
+.social-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    justify-content: center;
+}
+
+.social-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--border-color);
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    max-width: 200px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-color: var(--secondary-color);
+}
+
+.google-btn:hover {
+    border-color: #EA4335;
+    color: #EA4335;
+}
+
+.facebook-btn:hover {
+    border-color: #1877F2;
+    color: #1877F2;
+}
+
+@media (max-width: 600px) {
+    .auth-container {
+        padding: 1.2rem 0.5rem;
+        max-width: 98vw;
+    }
+    .auth-box h2 {
+        font-size: 1.3rem;
+    }
+}
